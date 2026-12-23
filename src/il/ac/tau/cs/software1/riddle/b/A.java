@@ -1,27 +1,27 @@
 package il.ac.tau.cs.software1.riddle.b;
 
 /**
- * Question 8: complete the code of printA, printA2 and printA3,
- * without changing B and C.
+ * Question 8: complete the code of printA, printA2 and printA3, without
+ * changing B and C.
  */
 public class A {
 
-	private B b;
+    private B b;
 
-	public A(B b) {
-		this.b = b;
-	}
+    public A(B b) {
+        this.b = b;
+    }
 
-	public static void printA(B b) {
-		/* complete */
-	}
+    public static void printA(B b) {
+        B bNew = new B(b, "");
+    }
 
-	public void printA2() {
-		/* complete */ 
-	}
+    public void printA2() {
+        B.foo(b);
+    }
 
-	public static void printA3(A a) {
-		/* complete */
-	}
-	
+    public static void printA3(A a) {
+        a.b.methodB(a.b);
+    }
+
 }
