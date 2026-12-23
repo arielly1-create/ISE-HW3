@@ -110,10 +110,6 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
      */
     public double computePolynomial(double x) {
-        if (coefficients.length == 0) {
-            return 0.0;
-        }
-
         double result = 0.0;
         for (int i = 0; i < coefficients.length; i++) {
             result += getCoefficient(i) * Math.pow(x, i);
@@ -129,8 +125,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
      */
     public Polynomial getFirstDerivation() {
-        // TODO (Question 5): implement
-        return null;
+        if (coefficients.length <= 1) {
+            return new Polynomial();
+        }
+
+        double[] firstDerivationCoefficients = new double[coefficients.length - 1];
+        for (int i = 1; i < coefficients.length; i++) {
+            firstDerivationCoefficients[i - 1] = getCoefficient(i) * i;
+        }
+        return new Polynomial(firstDerivationCoefficients);
     }
 
     /*
