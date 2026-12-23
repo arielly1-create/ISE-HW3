@@ -110,8 +110,15 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
      */
     public double computePolynomial(double x) {
-        // TODO (Question 4): implement
-        return 0.0;
+        if (coefficients.length == 0) {
+            return 0.0;
+        }
+
+        double result = 0.0;
+        for (int i = 0; i < coefficients.length; i++) {
+            result += getCoefficient(i) * Math.pow(x, i);
+        }
+        return result;
     }
 
     /*
