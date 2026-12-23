@@ -60,6 +60,9 @@ public class Polynomial {
      */
     public void setCoefficient(int n, double c) {
         if (n > coefficients.length - 1) {
+            if (c == 0.0) {
+                return;
+            }
             double[] newCoefficients = Arrays.copyOf(coefficients, n + 1);
             newCoefficients[n] = c;
             coefficients = newCoefficients;
@@ -74,8 +77,16 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
      */
     public Polynomial adds(Polynomial polynomial) {
-        // TODO (Question 3): implement
-        return null;
+        if (polynomial == null) {
+            return new Polynomial(coefficients);
+        }
+
+        int sumPolynomialLen = Math.max(coefficients.length, polynomial.coefficients.length);
+        double[] sumCoefficients = new double[sumPolynomialLen];
+        for (int i = 0; i < sumPolynomialLen; i++) {
+            sumCoefficients[i] = getCoefficient(i) + polynomial.getCoefficient(i);
+        }
+        return new Polynomial(sumCoefficients);
     }
 
     /*
@@ -84,8 +95,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
      */
     public Polynomial multiply(double a) {
-        // TODO (Question 3): implement
-        return null;
+        if (a == 0.0 || coefficients.length == 0) {
+            return new Polynomial();
+        }
+
+        double[] productCoefficients = new double[coefficients.length];
+        for (int i = 0; i < coefficients.length; i++) {
+            productCoefficients[i] = getCoefficient(i) * a;
+        }
+        return new Polynomial(productCoefficients);
     }
 
     /*
