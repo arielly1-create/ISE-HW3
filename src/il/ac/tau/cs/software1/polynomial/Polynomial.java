@@ -59,7 +59,13 @@ public class Polynomial {
 	 * @pre: n >= 0
      */
     public void setCoefficient(int n, double c) {
-        // TODO (Question 2): implement
+        if (n > coefficients.length - 1) {
+            double[] newCoefficients = Arrays.copyOf(coefficients, n + 1);
+            newCoefficients[n] = c;
+            coefficients = newCoefficients;
+        } else {
+            coefficients[n] = c;
+        }
     }
 
     /*
